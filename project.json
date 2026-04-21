@@ -1,0 +1,21 @@
+{
+  "overview": "A personal sobriety tracker that helps people recovering from addictions like smoking and alcohol. Track days sober, celebrate milestones, and receive encouraging messages throughout your recovery journey.",
+  "features": [
+    "Multi-addiction tracking with day counters",
+    "Milestone badges at 7, 30, and 100 days",
+    "Context-aware encouraging messages",
+    "Relapse tracking with compassionate reset messaging",
+    "Timeline view of recovery history",
+    "Login with Internet Identity"
+  ],
+  "category": "productivity",
+  "tags": [
+    "sobriety",
+    "addiction",
+    "recovery",
+    "tracker",
+    "wellness",
+    "motivation"
+  ],
+  "last_updated": "2026-04-21T18:51:27.835Z"
+}

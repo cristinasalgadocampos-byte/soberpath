@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Lora", Georgia, serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-mono: "Geist Mono", "Fira Mono", monospace;
+    --radius: 0.75rem;
+
+    /* Light mode — warm cream base */
+    --background: 0.97 0.01 70;
+    --foreground: 0.15 0.01 250;
+    --card: 0.99 0.01 70;
+    --card-foreground: 0.18 0.01 250;
+    --popover: 0.99 0.01 70;
+    --popover-foreground: 0.15 0.01 250;
+
+    /* Calming teal primary */
+    --primary: 0.6 0.14 210;
+    --primary-foreground: 0.99 0.005 70;
+
+    --secondary: 0.92 0.03 280;
+    --secondary-foreground: 0.25 0.01 250;
+    --muted: 0.92 0.015 70;
+    --muted-foreground: 0.5 0.02 250;
+
+    /* Warm amber accent for milestones */
+    --accent: 0.74 0.16 70;
+    --accent-foreground: 0.15 0.01 250;
+
+    /* Soft coral for compassion / relapse */
+    --destructive: 0.6 0.16 20;
+    --destructive-foreground: 0.99 0.01 70;
+
+    --border: 0.88 0.015 70;
+    --input: 0.92 0.015 70;
+    --ring: 0.6 0.14 210;
+
+    --chart-1: 0.6 0.14 210;
+    --chart-2: 0.74 0.16 70;
+    --chart-3: 0.6 0.16 20;
+    --chart-4: 0.68 0.14 160;
+    --chart-5: 0.68 0.12 280;
+
+    --sidebar: 0.97 0.01 70;
+    --sidebar-foreground: 0.15 0.01 250;
+    --sidebar-primary: 0.6 0.14 210;
+    --sidebar-primary-foreground: 0.99 0.005 70;
+    --sidebar-accent: 0.74 0.16 70;
+    --sidebar-accent-foreground: 0.15 0.01 250;
+    --sidebar-border: 0.88 0.015 70;
+    --sidebar-ring: 0.6 0.14 210;
+  }
+
+  .dark {
+    /* Dark mode — deep warm slate, primary as dark */
+    --background: 0.12 0.015 250;
+    --foreground: 0.93 0.015 70;
+    --card: 0.16 0.018 250;
+    --card-foreground: 0.93 0.015 70;
+    --popover: 0.19 0.018 250;
+    --popover-foreground: 0.93 0.015 70;
+
+    /* Calming teal — slightly brighter in dark */
+    --primary: 0.7 0.16 210;
+    --primary-foreground: 0.12 0.015 250;
+
+    --secondary: 0.22 0.025 280;
+    --secondary-foreground: 0.82 0.015 70;
+    --muted: 0.2 0.018 250;
+    --muted-foreground: 0.54 0.018 70;
+
+    /* Warm amber / gold */
+    --accent: 0.78 0.18 72;
+    --accent-foreground: 0.12 0.015 250;
+
+    /* Soft coral */
+    --destructive: 0.65 0.17 20;
+    --destructive-foreground: 0.12 0.015 250;
+
+    --border: 0.23 0.018 250;
+    --input: 0.23 0.018 250;
+    --ring: 0.7 0.16 210;
+
+    --chart-1: 0.7 0.16 210;
+    --chart-2: 0.78 0.18 72;
+    --chart-3: 0.65 0.17 20;
+    --chart-4: 0.68 0.16 160;
+    --chart-5: 0.68 0.13 280;
+
+    --sidebar: 0.16 0.018 250;
+    --sidebar-foreground: 0.93 0.015 70;
+    --sidebar-primary: 0.7 0.16 210;
+    --sidebar-primary-foreground: 0.12 0.015 250;
+    --sidebar-accent: 0.78 0.18 72;
+    --sidebar-accent-foreground: 0.12 0.015 250;
+    --sidebar-border: 0.23 0.018 250;
+    --sidebar-ring: 0.7 0.16 210;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .transition-colors-smooth {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s
+      ease;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .elevation-soft {
+    box-shadow: 0 1px 4px 0 oklch(0 0 0 / 0.08), 0 2px 8px 0 oklch(0 0 0 / 0.06);
+  }
+  .elevation-card {
+    box-shadow: 0 2px 8px 0 oklch(0 0 0 / 0.1), 0 4px 16px 0 oklch(0 0 0 / 0.08);
+  }
+  .elevation-modal {
+    box-shadow: 0 8px 32px 0 oklch(0 0 0 / 0.2), 0 2px 8px 0 oklch(0 0 0 / 0.1);
+  }
+
+  /* Milestone glow — amber/gold */
+  .milestone-glow {
+    box-shadow: 0 0 16px 0 oklch(var(--accent) / 0.35), 0 0 32px 0
+      oklch(var(--accent) / 0.15);
+  }
+  /* Primary glow — teal */
+  .primary-glow {
+    box-shadow: 0 0 16px 0 oklch(var(--primary) / 0.3);
+  }
+
+  /* Day counter — large serif number */
+  .text-display-hero {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  /* Gradient overlays */
+  .gradient-teal-subtle {
+    background: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      oklch(var(--primary) / 0.1),
+      transparent 70%
+    );
+  }
+  .gradient-amber-subtle {
+    background: radial-gradient(
+      ellipse 60% 50% at 50% 0%,
+      oklch(var(--accent) / 0.12),
+      transparent 70%
+    );
+  }
+}
+
+/* Animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 12px 0 oklch(var(--accent) / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 24px 4px oklch(var(--accent) / 0.45);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/assets/fonts/Lora.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 300 400 500 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}

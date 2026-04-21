@@ -1,0 +1,61 @@
+type Timestamp = int;
+type TimelineEvent = 
+ record {
+   kind: variant {
+           milestone: MilestoneKind;
+           relapse: opt text;
+           start;
+         };
+   occurredAt: Timestamp;
+ };
+type StreakStats = 
+ record {
+   currentStreakDays: nat;
+   longestStreakDays: nat;
+   totalRelapses: nat;
+ };
+type Relapse = 
+ record {
+   note: opt text;
+   occurredAt: Timestamp;
+ };
+type MilestoneKind = 
+ variant {
+   days100;
+   days30;
+   days7;
+ };
+type Milestone = 
+ record {
+   achievedAt: Timestamp;
+   kind: MilestoneKind;
+ };
+type LogRelapseRequest = 
+ record {
+   addictionId: AddictionId;
+   note: opt text;
+ };
+type AddictionId = nat;
+type Addiction = 
+ record {
+   id: AddictionId;
+   longestStreakNs: int;
+   milestones: vec Milestone;
+   name: text;
+   relapses: vec Relapse;
+   streakStart: Timestamp;
+   totalRelapses: nat;
+ };
+type AddAddictionRequest = record {name: text;};
+service : {
+  addAddiction: (req: AddAddictionRequest) -> (Addiction);
+  deleteAddiction: (addictionId: AddictionId) -> (bool);
+  getAddiction: (addictionId: AddictionId) -> (opt Addiction) query;
+  getEncouragement: (addictionId: AddictionId) -> (text) query;
+  getStreakStats: (addictionId: AddictionId) -> (opt StreakStats) query;
+  getTimeline: (addictionId: AddictionId) -> (vec TimelineEvent) query;
+  listAddictions: () -> (vec Addiction) query;
+  listMilestones: (addictionId: AddictionId) -> (vec Milestone) query;
+  recordRelapse: (req: LogRelapseRequest) -> (opt Addiction);
+  renameAddiction: (addictionId: AddictionId, newName: text) -> (bool);
+}

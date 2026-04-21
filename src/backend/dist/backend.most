@@ -1,0 +1,53 @@
+// Version: 1.0.0
+type AddictionId__613288392 = AddictionId__801362570;
+type AddictionId__801362570 = Nat;
+type AddictionInternal__915809530 =
+  {
+    id : AddictionId__613288392;
+    var longestStreakNs : Int;
+    var milestones : [Milestone__577552420];
+    var name : Text;
+    var relapses : [Relapse__355277430];
+    var streakStart : Timestamp__289033077;
+    var totalRelapses : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type MilestoneKind__748215706 = {#days100; #days30; #days7};
+type Milestone__577552420 =
+  {achievedAt : Timestamp__289033077; kind : MilestoneKind__748215706};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Relapse__355277430 = {note : ?Text; occurredAt : Timestamp__289033077};
+type Timestamp__289033077 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserId__328142530 = UserId__158757552;
+type UserState__1041114254 =
+  {var nextAddictionId : AddictionId__613288392; userId : UserId__328142530};
+actor {
+  stable addictions :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<AddictionInternal__915809530>>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, UserState__1041114254>;
+      var size : Nat__490723111
+    }
+};
